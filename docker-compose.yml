@@ -1,0 +1,25 @@
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    container_name: pedidos-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_URLS=http://+:5000
+    networks:
+      - pedidosnet
+
+  frontend:
+    build: ./frontend
+    container_name: pedidos-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - pedidosnet
+
+networks:
+  pedidosnet:
+    driver: bridge
